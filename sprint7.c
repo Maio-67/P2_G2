@@ -6,10 +6,9 @@
 #define TAM_LINHA 200
 #define TEMP_MIN -10.0
 #define TEMP_MAX 190.0
-#define MOSTRAR_INSTANTES 1   /* 1 = mostra o instante do minimo e do maximo; 0 = nao mostra */
+#define MOSTRAR_INSTANTES 1   
 
-/* ---------- Dados de calibracao (so aqui!) ----------
-   Para mudar um sensor ou acrescentar um novo, basta mexer nesta tabela. */
+
 struct Sensor {
     char id[10];
     double ganho;
@@ -23,9 +22,8 @@ struct Sensor sensores[] = {
 };
 #define NUM_SENSORES (int)(sizeof(sensores) / sizeof(sensores[0]))
 
-/* ---------- Leituras registadas ---------- */
 struct Leitura {
-    int sensor;      /* posicao do sensor na tabela */
+    int sensor;      
     int instante;
     int valor;
     double temp;
@@ -34,7 +32,7 @@ struct Leitura {
 struct Leitura leituras[MAX_LEITURAS];
 int num_leituras = 0;
 
-/* Procura o sensor na tabela. Devolve a posicao ou -1 se nao existir */
+
 int procurar_sensor(char *id) {
     int i;
     for (i = 0; i < NUM_SENSORES; i++) {
@@ -45,7 +43,6 @@ int procurar_sensor(char *id) {
     return -1;
 }
 
-/* Devolve 1 se o texto for um numero inteiro (ex: 12, -5, +3) */
 int e_inteiro(char *texto) {
     int i = 0;
     if (texto[0] == '-' || texto[0] == '+') {
@@ -63,12 +60,10 @@ int e_inteiro(char *texto) {
     return 1;
 }
 
-/* Calcula a temperatura com a calibracao do sensor */
 double calcular_temperatura(int sensor, int valor) {
     return sensores[sensor].ganho * valor / 1023 + sensores[sensor].desvio;
 }
 
-/* Devolve 1 se ja existe uma leitura com o mesmo sensor e instante */
 int e_duplicada(int sensor, int instante) {
     int i;
     for (i = 0; i < num_leituras; i++) {
@@ -79,7 +74,6 @@ int e_duplicada(int sensor, int instante) {
     return 0;
 }
 
-/* Trata uma linha lida. Devolve 1 se for FIM, 0 caso contrario */
 int tratar_linha(char *linha) {
     char t1[TAM_LINHA], t2[TAM_LINHA], t3[TAM_LINHA], t4[TAM_LINHA];
     int n, sensor, instante, valor;
@@ -88,7 +82,7 @@ int tratar_linha(char *linha) {
     n = sscanf(linha, "%s %s %s %s", t1, t2, t3, t4);
 
     if (n < 1) {
-        return 0;               /* linha em branco: ignora */
+        return 0;               
     }
     if (strcmp(t1, "FIM") == 0) {
         return 1;
@@ -100,7 +94,6 @@ int tratar_linha(char *linha) {
         return 0;
     }
 
-    /* tem de ter exatamente 3 campos e os dois ultimos tem de ser inteiros */
     if (n != 3 || !e_inteiro(t2) || !e_inteiro(t3)) {
         printf("Linha inválida\n");
         return 0;
@@ -170,7 +163,7 @@ void mostrar_estatisticas_sensor(int s) {
     }
 
     if (n == 0) {
-        return;                 /* sensor sem leituras: nao mostra */
+        return;                 
     }
 
     media = soma / n;
