@@ -15,7 +15,7 @@ struct Sensor {
 };
 
 #define MAX_SENSORES 10
-#define FICHEIRO_SENSORES_DEFEITO "sensores.txt"
+#define FICHEIRO_SENSORES_DEFEITO "sensores.csv"
 
 struct Sensor sensores[MAX_SENSORES];
 int num_sensores = 0;
