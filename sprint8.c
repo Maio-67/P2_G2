@@ -44,7 +44,7 @@ int carregar_sensores(char *nome_ficheiro) {
         n = sscanf(linha, "%s %lf %lf %lf %lf", id, &s.ganho, &s.desvio,
                    &s.temp_min, &s.temp_max);
         if (n < 1) {
-            continue;                      /* linha em branco */
+            continue;                      
         }
         if (n != 5 || strlen(id) >= sizeof(s.id) || s.temp_min > s.temp_max) {
             printf("Configuração inválida: %s", linha);
