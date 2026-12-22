@@ -238,6 +238,8 @@ int main(int argc, char *argv[]){
     char *nome_sensores = FICHEIRO_SENSORES_DEFEITO;
     FILE *f;
 
+    printf("Digite um sensor, um instante e um valor, por exemplo (TEMP1 1 123)\n");
+
     if (argc > 1) {
         nome_sensores = argv[1];
     }
